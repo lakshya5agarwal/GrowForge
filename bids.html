@@ -71,6 +71,16 @@ footer{padding:32px 5%;text-align:center;color:#5b6b86;font-size:14px}
 </section>
 
 <main class="wrap">
+  <h2>Aaj ki live bids</h2>
+  <p class="sub" id="updatedAt">Roz subah update hoti hain. Search karo, category chuno, bid par tap karke poori details yahin dekho.</p>
+  <div class="searchbox" style="box-shadow:none;border:1px solid #dbe4f2;margin-bottom:20px">
+    <input id="localKw" type="text" placeholder="In bids mein search karo — item, department, bid number">
+    <select id="localCat"><option value="">Sab categories</option></select>
+  </div>
+  <div class="grid" id="bidCards"></div>
+  <p class="note" id="bidCount"></p>
+
+  <div style="height:48px"></div>
   <h2>Popular categories</h2>
   <p class="sub">Ek tap mein us category ki live bids dekho.</p>
   <div class="chips" id="chips"></div>
@@ -101,6 +111,12 @@ footer{padding:32px 5%;text-align:center;color:#5b6b86;font-size:14px}
     </form>
   </section>
 </main>
+<div id="bidModal" style="display:none;position:fixed;inset:0;background:rgba(4,12,30,.6);z-index:50;align-items:center;justify-content:center;padding:20px">
+  <div style="background:#fff;border-radius:18px;max-width:560px;width:100%;padding:32px;max-height:90vh;overflow:auto">
+    <div id="bidModalBody"></div>
+    <button onclick="document.getElementById('bidModal').style.display='none'" style="margin-top:20px;background:#eef2fa;border:0;border-radius:10px;padding:12px 24px;font:inherit;font-weight:700;cursor:pointer">Band karo</button>
+  </div>
+</div>
 
 <footer>© GrowForge Advisory · GeM & Government Tender Consultancy · <a href="contact.html">Contact</a></footer>
 
@@ -109,19 +125,49 @@ var CATS=["Laptop","Desktop Computer","Office Furniture","CCTV Camera","Solar Pa
 var chips=document.getElementById('chips');
 CATS.forEach(function(c){
   var b=document.createElement('button');b.className='chip';b.textContent=c;
-  b.onclick=function(){openGeM(c,'')};chips.appendChild(b);
+  b.onclick=function(){document.getElementById('localKw').value=c.split(' ')[0];renderBids();document.getElementById('bidCards').scrollIntoView({behavior:'smooth'});};chips.appendChild(b);
 });
-function openGeM(kw,state){
-  if(navigator.clipboard)navigator.clipboard.writeText(kw);
-  window.open('https://bidplus.gem.gov.in/all-bids','_blank');
-  var n=document.getElementById('searchNote');
-  n.textContent='GeM ki official bid list khul gayi hai. Wahan search box mein "'+kw+'" likho (copy kar diya hai, paste kar sakte ho)'+(state?', phir filter mein state '+state+' chuno':'')+'.';
-  n.style.display='block';
-}
 document.getElementById('bidSearch').addEventListener('submit',function(e){
   e.preventDefault();
-  openGeM(document.getElementById('kw').value.trim(),document.getElementById('state').value);
+  document.getElementById('localKw').value=document.getElementById('kw').value.trim();
+  renderBids();
+  document.getElementById('bidCards').scrollIntoView({behavior:'smooth'});
 });
+var ALLBIDS=[];
+function showBid(no){
+  var b=ALLBIDS.filter(function(x){return x.bidNo===no})[0];if(!b)return;
+  document.getElementById('bidModalBody').innerHTML=
+    '<small style="color:#1f5eff;font-weight:700">'+b.bidNo+'</small>'+
+    '<h2 style="margin:8px 0 16px">'+b.items+'</h2>'+
+    '<p style="line-height:1.9;color:#33415c">Quantity: <b>'+b.quantity+'</b><br>Department: <b>'+b.department+'</b><br>Shuru: <b>'+b.startDate+'</b><br>Band hogi: <b>'+b.endDate+'</b><br>Category: <b>'+b.category+'</b></p>'+
+    '<p style="margin-top:18px;color:#5b6b86">Is bid mein hissa lena hai? GrowForge aapki catalog, documents aur bidding mein poori madad karega.</p>'+
+    '<p style="margin-top:16px"><a href="contact.html" style="background:#25d366;color:#06351a;padding:13px 24px;border-radius:10px;font-weight:800;display:inline-block">Is bid ke liye madad chahiye</a></p>';
+  document.getElementById('bidModal').style.display='flex';
+}
+function renderBids(){
+  var kw=document.getElementById('localKw').value.toLowerCase();
+  var cat=document.getElementById('localCat').value;
+  var list=ALLBIDS.filter(function(b){
+    return (!cat||b.category===cat)&&(!kw||(b.bidNo+' '+b.items+' '+b.department).toLowerCase().indexOf(kw)>-1);
+  });
+  document.getElementById('bidCards').innerHTML=list.slice(0,60).map(function(b){
+    return '<div class="card"><small style="color:#1f5eff;font-weight:700">'+b.bidNo+'</small>'+
+    '<h3 style="margin-top:6px">'+b.items+'</h3>'+
+    '<p>Quantity: <b>'+b.quantity+'</b><br>'+b.department+'<br>Band hogi: <b>'+b.endDate+'</b></p>'+
+    '<p style="margin-top:12px"><button onclick="showBid(\''+b.bidNo+'\')" style="background:#1f5eff;color:#fff;border:0;border-radius:8px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer">Bid details dekho</button></p></div>';
+  }).join('')||'<p class="sub">Is search mein koi bid nahi mili. Category badal kar dekho ya bid alerts ke liye form bharo, hum bata denge.</p>';
+  document.getElementById('bidCount').textContent=list.length+' bids dikh rahi hain.';
+}
+fetch('bids-data.json').then(function(r){return r.json()}).then(function(d){
+  ALLBIDS=d.bids||[];
+  if(d.updatedAt)document.getElementById('updatedAt').textContent='Last update: '+d.updatedAt+' · Roz subah fresh bids aati hain.';
+  var cats=[...new Set(ALLBIDS.map(function(b){return b.category}))];
+  var sel=document.getElementById('localCat');
+  cats.forEach(function(c){var o=document.createElement('option');o.textContent=c;sel.appendChild(o);});
+  renderBids();
+}).catch(function(){document.getElementById('bidCards').innerHTML='<p class="sub">Bids load ho rahi hain, thodi der mein dobara dekho.</p>';});
+document.getElementById('localKw').addEventListener('input',renderBids);
+document.getElementById('localCat').addEventListener('change',renderBids);
 document.getElementById('alertForm').addEventListener('submit',function(e){
   e.preventDefault();
   var f=e.target,btn=document.getElementById('alertBtn');
