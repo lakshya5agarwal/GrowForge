@@ -212,8 +212,7 @@ function initFormValidation() {
         const clientName = nameInput ? nameInput.value.trim() : "Valued Client";
 
         // Show Success Modal
-        showSuccessModal(clientName);
-        form.reset();
+        if (form.id !== "contactInquiryForm") { showSuccessModal(clientName); form.reset(); return; } const data = { fullName: form.querySelector('[name="fullName"]')?.value.trim() || clientName, company: form.querySelector('[name="company"]')?.value.trim() || "", phone: form.querySelector('[name="phone"]')?.value.trim() || "", email: form.querySelector('[name="email"]')?.value.trim() || "", service: form.querySelector('[name="service"]')?.value || "", message: form.querySelector('[name="message"]')?.value.trim() || "", website: form.querySelector('[name="website"]')?.value || "" }; fetch("https://script.google.com/macros/s/AKfycbyDTbFYzwgG2RKkZaH8Sgu_bfD1BcAH-R1ePoFQdfBTAijhNhh4HPlzI9lA9WGfbYtC8Q/exec", { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(data) }).then(() => { showSuccessModal(clientName); form.reset(); }).catch(() => { alert("Sorry, your enquiry could not be sent. Please WhatsApp us instead."); });
       }
     });
 
