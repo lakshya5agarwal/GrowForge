@@ -321,6 +321,44 @@
   <!-- Main Content Insertion -->
   <main id="mainContent">
     
+    <!-- Live GeM Bids Section (GrowForge) -->
+    <section id="live-bids" style="background:linear-gradient(135deg,#0a1f44,#123a7d);color:#fff;padding:56px 20px 48px">
+      <div style="max-width:1120px;margin:0 auto">
+        <p style="color:#7dd3fc;font-weight:800;letter-spacing:2px;font-size:13px;margin:0 0 10px">● LIVE GeM BIDS — ROZ UPDATE</p>
+        <h2 style="font-size:clamp(28px,4.5vw,44px);line-height:1.15;margin:0 0 12px;font-weight:800">Live Bid Searching</h2>
+        <p style="color:#c7d7f5;font-size:17px;margin:0 0 24px;max-width:720px">Sarkari bids yahi search karo — bid details aur official PDF ke saath, bina kahin aur jaaye. <span id="homeBidUpdated"></span></p>
+        <form id="homeBidSearch" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
+          <input id="homeBidKw" type="text" placeholder="Bid search karo — laptop, furniture, manpower, CCTV, solar..." style="flex:1;min-width:240px;padding:16px 18px;border-radius:12px;border:0;font:inherit;font-size:16px">
+          <button type="submit" style="background:#25d366;color:#06351a;border:0;border-radius:12px;padding:16px 28px;font:inherit;font-weight:800;cursor:pointer">Bid Search Karo →</button>
+        </form>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px">
+          <a href="bids.html?q=laptop" style="color:#fff;border:1px solid #4a6db3;border-radius:999px;padding:7px 16px;text-decoration:none;font-weight:600">💻 Laptop</a>
+          <a href="bids.html?q=furniture" style="color:#fff;border:1px solid #4a6db3;border-radius:999px;padding:7px 16px;text-decoration:none;font-weight:600">🪑 Furniture</a>
+          <a href="bids.html?q=manpower" style="color:#fff;border:1px solid #4a6db3;border-radius:999px;padding:7px 16px;text-decoration:none;font-weight:600">👷 Manpower</a>
+          <a href="bids.html?q=CCTV" style="color:#fff;border:1px solid #4a6db3;border-radius:999px;padding:7px 16px;text-decoration:none;font-weight:600">📹 CCTV</a>
+          <a href="bids.html?q=solar" style="color:#fff;border:1px solid #4a6db3;border-radius:999px;padding:7px 16px;text-decoration:none;font-weight:600">☀️ Solar</a>
+          <a href="bids.html" style="color:#7dd3fc;border:1px solid #7dd3fc;border-radius:999px;padding:7px 16px;text-decoration:none;font-weight:700">Saari live bids →</a>
+        </div>
+        <div id="homeBidCards" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px"></div>
+      </div>
+      <script>
+      document.getElementById('homeBidSearch').addEventListener('submit',function(e){e.preventDefault();var q=document.getElementById('homeBidKw').value.trim();location.href='bids.html'+(q?'?q='+encodeURIComponent(q):'');});
+      fetch('bids-data.json').then(function(r){return r.json()}).then(function(d){
+        if(d.updatedAt)document.getElementById('homeBidUpdated').textContent='Last update: '+d.updatedAt+'.';
+        var bids=(d.bids||[]).slice(0,6);
+        document.getElementById('homeBidCards').innerHTML=bids.map(function(b){
+          return '<div style="background:#fff;color:#10203c;border-radius:16px;padding:20px;text-align:left">'
+          +'<p style="color:#1f5eff;font-weight:800;font-size:13px;margin:0 0 6px">'+b.bidNo+'</p>'
+          +'<h3 style="margin:0 0 8px;font-size:18px;line-height:1.35">'+b.items+'</h3>'
+          +'<p style="color:#52627d;margin:0 0 4px;font-size:14px">🏛 '+b.department+'</p>'
+          +'<p style="color:#52627d;margin:0 0 14px;font-size:14px">Quantity: '+b.quantity+' · Band hogi: <b>'+b.endDate+'</b></p>'
+          +'<a href="bids.html?q='+encodeURIComponent(b.bidNo)+'" style="background:#1f5eff;color:#fff;border-radius:8px;padding:9px 16px;font-weight:700;text-decoration:none;display:inline-block">Bid details</a>'
+          +(b.docId?' <a href="https://bidplus.gem.gov.in/showbidDocument/'+b.docId+'" target="_blank" rel="noopener" style="color:#e63946;border:2px solid #e63946;border-radius:8px;padding:7px 14px;font-weight:700;text-decoration:none;display:inline-block">📄 PDF</a>':'')
+          +'</div>';}).join('');
+      }).catch(function(){});
+      </script>
+    </section>
+
     <!-- Hero Section -->
     <section class="hero">
       <div class="container">
