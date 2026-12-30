@@ -322,24 +322,36 @@
   <main id="mainContent">
     
     <!-- Live GeM Bids Section (GrowForge) -->
-    <section id="live-bids" style="background:linear-gradient(135deg,#0a1f44,#123a7d);color:#fff;padding:56px 20px 48px">
-      <div style="max-width:1120px;margin:0 auto">
-        <p style="color:#7dd3fc;font-weight:800;letter-spacing:2px;font-size:13px;margin:0 0 10px">● LIVE GeM BIDS — ROZ UPDATE</p>
-        <h2 style="font-size:clamp(28px,4.5vw,44px);line-height:1.15;margin:0 0 12px;font-weight:800">Live Bid Searching</h2>
-        <p style="color:#c7d7f5;font-size:17px;margin:0 0 24px;max-width:720px">Sarkari bids yahi search karo — bid details aur official PDF ke saath, bina kahin aur jaaye. <span id="homeBidUpdated"></span></p>
-        <form id="homeBidSearch" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px">
-          <input id="homeBidKw" type="text" placeholder="Bid search karo — laptop, furniture, manpower, CCTV, solar..." style="flex:1;min-width:240px;padding:16px 18px;border-radius:12px;border:0;font:inherit;font-size:16px">
-          <button type="submit" style="background:#25d366;color:#06351a;border:0;border-radius:12px;padding:16px 28px;font:inherit;font-weight:800;cursor:pointer">Bid Search Karo →</button>
+    <section id="live-bids" style="position:relative;overflow:hidden;background:linear-gradient(160deg,#f4f8ff 0%,#eaf2ff 45%,#e6f7ef 100%);color:#0b1e3f;padding:72px 20px 64px;font-family:inherit">
+      <div style="position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(31,94,255,.18),transparent 65%);top:-220px;right:-120px;pointer-events:none"></div>
+      <div style="position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(37,211,102,.20),transparent 65%);bottom:-200px;left:-120px;pointer-events:none"></div>
+      <style>
+        #live-bids .lb-chip{transition:all .2s ease}
+        #live-bids .lb-chip:hover{background:#0b1e3f;color:#fff!important;border-color:#0b1e3f;transform:translateY(-2px)}
+        #live-bids .lb-card{transition:all .25s ease}
+        #live-bids .lb-card:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(11,30,63,.14)}
+        #live-bids .lb-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#22c55e;margin-right:8px;animation:lbpulse 1.6s infinite}
+        @keyframes lbpulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.45)}70%{box-shadow:0 0 0 9px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+        #homeBidKw:focus{outline:none;box-shadow:0 0 0 4px rgba(31,94,255,.18)}
+      </style>
+      <div style="position:relative;max-width:1120px;margin:0 auto;text-align:center">
+        <p style="display:inline-flex;align-items:center;background:#fff;border:1px solid #d7e5fb;border-radius:999px;padding:8px 18px;color:#1f5eff;font-weight:800;letter-spacing:1.5px;font-size:12.5px;margin:0 0 20px;box-shadow:0 6px 18px rgba(11,30,63,.06)"><span class="lb-dot"></span>LIVE GeM BIDS · ROZ UPDATE</p>
+        <h2 style="font-size:clamp(32px,5vw,52px);line-height:1.1;margin:0 0 14px;font-weight:800;letter-spacing:-.5px">Live Bid <span style="background:linear-gradient(90deg,#1f5eff,#12b76a);-webkit-background-clip:text;background-clip:text;color:transparent">Searching</span></h2>
+        <p style="color:#4b5b78;font-size:17.5px;line-height:1.6;margin:0 auto 34px;max-width:680px">Sarkari bids yahi search karo — poori details aur official PDF ke saath, bina kahin aur jaaye. <span id="homeBidUpdated" style="color:#1f5eff;font-weight:600"></span></p>
+        <form id="homeBidSearch" style="display:flex;gap:10px;flex-wrap:wrap;max-width:760px;margin:0 auto 20px;background:#fff;padding:8px;border-radius:18px;box-shadow:0 18px 40px rgba(11,30,63,.12);border:1px solid #e2ebfa">
+          <input id="homeBidKw" type="text" placeholder="Bid search karo — laptop, furniture, manpower, CCTV, solar..." style="flex:1;min-width:220px;padding:14px 16px;border-radius:12px;border:0;font:inherit;font-size:16px;color:#0b1e3f;background:transparent">
+          <button type="submit" style="background:linear-gradient(90deg,#1f5eff,#12b76a);color:#fff;border:0;border-radius:12px;padding:14px 28px;font:inherit;font-weight:800;cursor:pointer;box-shadow:0 10px 22px rgba(31,94,255,.28)">Bid Search Karo →</button>
         </form>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px">
-          <a href="bids.html?q=laptop" style="color:#fff;border:1px solid #4a6db3;border-radius:999px;padding:7px 16px;text-decoration:none;font-weight:600">💻 Laptop</a>
-          <a href="bids.html?q=furniture" style="color:#fff;border:1px solid #4a6db3;border-radius:999px;padding:7px 16px;text-decoration:none;font-weight:600">🪑 Furniture</a>
-          <a href="bids.html?q=manpower" style="color:#fff;border:1px solid #4a6db3;border-radius:999px;padding:7px 16px;text-decoration:none;font-weight:600">👷 Manpower</a>
-          <a href="bids.html?q=CCTV" style="color:#fff;border:1px solid #4a6db3;border-radius:999px;padding:7px 16px;text-decoration:none;font-weight:600">📹 CCTV</a>
-          <a href="bids.html?q=solar" style="color:#fff;border:1px solid #4a6db3;border-radius:999px;padding:7px 16px;text-decoration:none;font-weight:600">☀️ Solar</a>
-          <a href="bids.html" style="color:#7dd3fc;border:1px solid #7dd3fc;border-radius:999px;padding:7px 16px;text-decoration:none;font-weight:700">Saari live bids →</a>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:42px">
+          <a class="lb-chip" href="bids.html?q=laptop" style="color:#0b1e3f;background:#fff;border:1px solid #d7e5fb;border-radius:999px;padding:9px 18px;text-decoration:none;font-weight:600;box-shadow:0 4px 12px rgba(11,30,63,.05)">💻 Laptop</a>
+          <a class="lb-chip" href="bids.html?q=furniture" style="color:#0b1e3f;background:#fff;border:1px solid #d7e5fb;border-radius:999px;padding:9px 18px;text-decoration:none;font-weight:600;box-shadow:0 4px 12px rgba(11,30,63,.05)">🪑 Furniture</a>
+          <a class="lb-chip" href="bids.html?q=manpower" style="color:#0b1e3f;background:#fff;border:1px solid #d7e5fb;border-radius:999px;padding:9px 18px;text-decoration:none;font-weight:600;box-shadow:0 4px 12px rgba(11,30,63,.05)">👷 Manpower</a>
+          <a class="lb-chip" href="bids.html?q=CCTV" style="color:#0b1e3f;background:#fff;border:1px solid #d7e5fb;border-radius:999px;padding:9px 18px;text-decoration:none;font-weight:600;box-shadow:0 4px 12px rgba(11,30,63,.05)">📹 CCTV</a>
+          <a class="lb-chip" href="bids.html?q=solar" style="color:#0b1e3f;background:#fff;border:1px solid #d7e5fb;border-radius:999px;padding:9px 18px;text-decoration:none;font-weight:600;box-shadow:0 4px 12px rgba(11,30,63,.05)">☀️ Solar</a>
+          <a class="lb-chip" href="bids.html" style="color:#1f5eff;background:#eaf2ff;border:1px solid #bfd6fb;border-radius:999px;padding:9px 18px;text-decoration:none;font-weight:700">Saari live bids →</a>
         </div>
-        <div id="homeBidCards" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px"></div>
+        <div id="homeBidCards" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px;text-align:left"></div>
+        <p style="margin:36px 0 0"><a href="bids.html" style="display:inline-block;background:#0b1e3f;color:#fff;border-radius:12px;padding:15px 34px;font-weight:800;text-decoration:none;box-shadow:0 14px 30px rgba(11,30,63,.25)">Saari Live Bids Dekho →</a></p>
       </div>
       <script>
       document.getElementById('homeBidSearch').addEventListener('submit',function(e){e.preventDefault();var q=document.getElementById('homeBidKw').value.trim();location.href='bids.html'+(q?'?q='+encodeURIComponent(q):'');});
@@ -347,13 +359,13 @@
         if(d.updatedAt)document.getElementById('homeBidUpdated').textContent='Last update: '+d.updatedAt+'.';
         var bids=(d.bids||[]).slice(0,6);
         document.getElementById('homeBidCards').innerHTML=bids.map(function(b){
-          return '<div style="background:#fff;color:#10203c;border-radius:16px;padding:20px;text-align:left">'
-          +'<p style="color:#1f5eff;font-weight:800;font-size:13px;margin:0 0 6px">'+b.bidNo+'</p>'
-          +'<h3 style="margin:0 0 8px;font-size:18px;line-height:1.35">'+b.items+'</h3>'
-          +'<p style="color:#52627d;margin:0 0 4px;font-size:14px">🏛 '+b.department+'</p>'
-          +'<p style="color:#52627d;margin:0 0 14px;font-size:14px">Quantity: '+b.quantity+' · Band hogi: <b>'+b.endDate+'</b></p>'
-          +'<a href="bids.html?q='+encodeURIComponent(b.bidNo)+'" style="background:#1f5eff;color:#fff;border-radius:8px;padding:9px 16px;font-weight:700;text-decoration:none;display:inline-block">Bid details</a>'
-          +(b.docId?' <a href="https://bidplus.gem.gov.in/showbidDocument/'+b.docId+'" target="_blank" rel="noopener" style="color:#e63946;border:2px solid #e63946;border-radius:8px;padding:7px 14px;font-weight:700;text-decoration:none;display:inline-block">📄 PDF</a>':'')
+          return '<div class="lb-card" style="background:#fff;color:#0b1e3f;border-radius:20px;padding:24px;border:1px solid #e6eefb;box-shadow:0 10px 28px rgba(11,30,63,.07)">'
+          +'<p style="display:inline-block;background:#eaf2ff;color:#1f5eff;font-weight:800;font-size:12.5px;margin:0 0 12px;padding:5px 12px;border-radius:999px">'+b.bidNo+'</p>'
+          +'<h3 style="margin:0 0 10px;font-size:18.5px;line-height:1.4;font-weight:700">'+b.items+'</h3>'
+          +'<p style="color:#5b6b88;margin:0 0 6px;font-size:14px;line-height:1.5">🏛 '+b.department+'</p>'
+          +'<p style="color:#5b6b88;margin:0 0 18px;font-size:14px">Quantity: <b style="color:#0b1e3f">'+b.quantity+'</b> · Band hogi: <b style="color:#e63946">'+b.endDate+'</b></p>'
+          +'<a href="bids.html?q='+encodeURIComponent(b.bidNo)+'" style="background:#1f5eff;color:#fff;border-radius:10px;padding:10px 18px;font-weight:700;text-decoration:none;display:inline-block">Bid details</a>'
+          +(b.docId?' <a href="https://bidplus.gem.gov.in/showbidDocument/'+b.docId+'" target="_blank" rel="noopener" style="color:#e63946;border:2px solid #f3c2c7;background:#fff5f6;border-radius:10px;padding:8px 16px;font-weight:700;text-decoration:none;display:inline-block">📄 PDF</a>':'')
           +'</div>';}).join('');
       }).catch(function(){});
       </script>
