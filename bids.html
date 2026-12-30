@@ -42,6 +42,11 @@ h2{font-size:28px;font-weight:800;color:#0b1e3f;margin-bottom:8px}
 .note{font-size:13px;color:#8fa3c4;margin-top:18px;line-height:1.6}
 footer{padding:32px 5%;text-align:center;color:#5b6b86;font-size:14px}
 </style>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 </head>
 <body>
 <nav class="nav">
@@ -151,7 +156,7 @@ function renderBids(){
   var list=ALLBIDS.filter(function(b){
     return (!cat||b.category===cat)&&(!kw||(b.bidNo+' '+b.items+' '+b.department).toLowerCase().indexOf(kw)>-1);
   });
-  document.getElementById('bidCards').innerHTML=list.slice(0,60).map(function(b){
+  document.getElementById('bidCards').innerHTML=list.slice(0,240).map(function(b){
     return '<div class="card"><small style="color:#1f5eff;font-weight:700">'+b.bidNo+'</small>'+
     '<h3 style="margin-top:6px">'+b.items+'</h3>'+
     '<p>Quantity: <b>'+b.quantity+'</b><br>'+b.department+'<br>Band hogi: <b>'+b.endDate+'</b></p>'+
