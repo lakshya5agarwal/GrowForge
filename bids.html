@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Live GeM Bids — Search Government Tenders | GrowForge Advisory</title>
+<meta name="description" content="Search live GeM bids by product, category and state. Get free bid alerts for your category from GrowForge Advisory.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans',sans-serif;color:#16233c;background:#f6f8fc}
+a{text-decoration:none;color:inherit}
+.nav{background:#fff;border-bottom:1px solid #e6ebf3;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.logo{font-weight:800;font-size:22px;color:#0b1e3f}.logo span{color:#1f5eff}
+.nav a.cta{background:#1f5eff;color:#fff;padding:10px 20px;border-radius:10px;font-weight:700;font-size:14px}
+.hero{background:linear-gradient(135deg,#081a3d,#0e2f6e);color:#fff;padding:64px 5% 56px;text-align:center}
+.hero h1{font-size:clamp(30px,5vw,52px);font-weight:800;line-height:1.15}
+.hero h1 span{color:#7db4ff}
+.hero p{margin:16px auto 30px;max-width:640px;color:#c9d8f5;font-size:17px}
+.searchbox{background:#fff;border-radius:16px;padding:10px;display:flex;gap:10px;max-width:860px;margin:0 auto;flex-wrap:wrap;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.searchbox input,.searchbox select{flex:1;min-width:160px;border:1px solid #dbe4f2;border-radius:10px;padding:14px 16px;font:inherit;font-size:15px;color:#16233c}
+.searchbox button{background:#1f5eff;color:#fff;border:0;border-radius:10px;padding:14px 30px;font:inherit;font-weight:800;cursor:pointer}
+.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.stats div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 22px}
+.stats b{display:block;font-size:20px}.stats small{color:#c9d8f5}
+.wrap{max-width:1100px;margin:0 auto;padding:48px 5%}
+h2{font-size:28px;font-weight:800;color:#0b1e3f;margin-bottom:8px}
+.sub{color:#5b6b86;margin-bottom:24px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{background:#fff;border:1px solid #dbe4f2;border-radius:999px;padding:11px 20px;font-weight:600;cursor:pointer;transition:.15s}
+.chip:hover{border-color:#1f5eff;color:#1f5eff;transform:translateY(-1px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e6ebf3;border-radius:16px;padding:24px}
+.card h3{color:#0b1e3f;margin-bottom:8px}.card p{color:#5b6b86;font-size:15px;line-height:1.55}
+.alert{background:#0b1e3f;color:#fff;border-radius:20px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+@media(max-width:760px){.alert{grid-template-columns:1fr}}
+.alert h2{color:#fff}.alert p{color:#c9d8f5;line-height:1.6}
+.alert form{display:grid;gap:12px}
+.alert input,.alert select{border:0;border-radius:10px;padding:14px 16px;font:inherit;width:100%}
+.alert button{background:#25d366;color:#06351a;border:0;border-radius:10px;padding:15px;font:inherit;font-weight:800;cursor:pointer}
+.note{font-size:13px;color:#8fa3c4;margin-top:18px;line-height:1.6}
+footer{padding:32px 5%;text-align:center;color:#5b6b86;font-size:14px}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <a class="logo" href="index.html">Grow<span>Forge</span></a>
+  <a class="cta" href="contact.html">Free Consultation</a>
+</nav>
+
+<section class="hero">
+  <h1>Live GeM Bids, <span>ek hi jagah</span></h1>
+  <p>Sarkar har roz kharidti hai — machines, computers, furniture, services. Apna product search karo aur seedha official GeM bid list par pahuncho.</p>
+  <form class="searchbox" id="bidSearch">
+    <input id="kw" type="text" placeholder="Kya bechte ho? e.g. laptop, furniture, CCTV" required>
+    <select id="state">
+      <option value="">Poora India</option>
+      <option>Madhya Pradesh</option><option>Delhi</option><option>Maharashtra</option>
+      <option>Uttar Pradesh</option><option>Gujarat</option><option>Rajasthan</option>
+      <option>Karnataka</option><option>Tamil Nadu</option><option>West Bengal</option>
+    </select>
+    <button type="submit">Bid Search Karo →</button>
+  </form>
+  <p id="searchNote" style="display:none;margin-top:18px;color:#ffe9a8;font-weight:600"></p>
+  <div class="stats">
+    <div><b>50,000+</b><small>Live GeM bids</small></div>
+    <div><b>Roz</b><small>Nayi bids update</small></div>
+    <div><b>Free</b><small>Search, bina login</small></div>
+  </div>
+</section>
+
+<main class="wrap">
+  <h2>Popular categories</h2>
+  <p class="sub">Ek tap mein us category ki live bids dekho.</p>
+  <div class="chips" id="chips"></div>
+
+  <div style="height:48px"></div>
+  <h2>Bid mil gayi, ab jeetna hai?</h2>
+  <p class="sub">Sirf bid dekhna kaafi nahi — sahi catalog, documents aur pricing hi order dilate hain.</p>
+  <div class="grid">
+    <div class="card"><h3>Catalog Ready</h3><p>Golden parameters ke saath listing, taaki bid mein participate kar sako.</p></div>
+    <div class="card"><h3>Eligibility Check</h3><p>ATC aur documents pehle check, taaki technical rejection na ho.</p></div>
+    <div class="card"><h3>Bidding Support</h3><p>BOQ, pricing aur reverse auction mein poora saath.</p></div>
+  </div>
+
+  <div style="height:48px"></div>
+  <section class="alert">
+    <div>
+      <h2>Apni category ki bid alerts chahiye?</h2>
+      <p>Roz GeM check karna mushkil hai. Apni details chhodo — jab tumhari category mein nayi bid aayegi, GrowForge tumhe batayega. Bilkul free.</p>
+      <p class="note">GrowForge Advisory ek independent consultancy hai, GeM ya kisi sarkari vibhag se sambandhit nahi. Bids hamesha official GeM portal par verify karein.</p>
+    </div>
+    <form id="alertForm">
+      <input name="fullName" placeholder="Aapka naam" required>
+      <input name="company" placeholder="Company ka naam" required>
+      <input name="phone" type="tel" placeholder="WhatsApp number (10 digit)" required>
+      <input name="email" type="email" placeholder="Email" required>
+      <input name="category" placeholder="Kya bechte ho? e.g. IT products, furniture" required>
+      <button type="submit" id="alertBtn">Free Bid Alerts Chahiye</button>
+    </form>
+  </section>
+</main>
+
+<footer>© GrowForge Advisory · GeM & Government Tender Consultancy · <a href="contact.html">Contact</a></footer>
+
+<script>
+var CATS=["Laptop","Desktop Computer","Office Furniture","CCTV Camera","Solar Panel","Printer","Air Conditioner","Manpower Service","Housekeeping Service","Medical Equipment","Electrical Items","Stationery","Vehicle Hiring","Security Service","Water Purifier","Generator"];
+var chips=document.getElementById('chips');
+CATS.forEach(function(c){
+  var b=document.createElement('button');b.className='chip';b.textContent=c;
+  b.onclick=function(){openGeM(c,'')};chips.appendChild(b);
+});
+function openGeM(kw,state){
+  if(navigator.clipboard)navigator.clipboard.writeText(kw);
+  window.open('https://bidplus.gem.gov.in/all-bids','_blank');
+  var n=document.getElementById('searchNote');
+  n.textContent='GeM ki official bid list khul gayi hai. Wahan search box mein "'+kw+'" likho (copy kar diya hai, paste kar sakte ho)'+(state?', phir filter mein state '+state+' chuno':'')+'.';
+  n.style.display='block';
+}
+document.getElementById('bidSearch').addEventListener('submit',function(e){
+  e.preventDefault();
+  openGeM(document.getElementById('kw').value.trim(),document.getElementById('state').value);
+});
+document.getElementById('alertForm').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=e.target,btn=document.getElementById('alertBtn');
+  btn.disabled=true;btn.textContent='Bhej rahe hain...';
+  var data={fullName:f.fullName.value,company:f.company.value,phone:f.phone.value,
+    email:f.email.value,service:'Bid Alerts',
+    message:'Bid alert category: '+f.category.value};
+  fetch('https://script.google.com/macros/s/AKfycbyDTbFYzwgG2RKkZaH8Sgu_bfD1BcAH-R1ePoFQdfBTAijhNhh4HPlzI9lA9WGfbYtC8Q/exec',
+    {method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)})
+  .then(function(){btn.textContent='Ho gaya! Alerts shuru kar denge ✓';f.reset();})
+  .catch(function(){btn.disabled=false;btn.textContent='Dobara try karo';});
+});
+</script>
+</body>
+</html>
