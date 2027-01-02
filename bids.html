@@ -3,181 +3,456 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Live GeM Bids — Search Government Tenders | GrowForge Advisory</title>
-<meta name="description" content="Search live GeM bids by product, category and state. Get free bid alerts for your category from GrowForge Advisory.">
+<title>Live Government Tenders by District — GeM, eProc, SPPP, CPPP | GrowForge Advisory</title>
+<meta name="description" content="Search live government tenders by keyword, state, district and portal — GeM, MP eProc, Rajasthan eProc, SPPP Rajasthan, CPPP. Bhopal, Indore, Bharatpur, Jaipur and more. Free, bina login.">
+<link rel="canonical" href="https://www.growforge.cloud/bids.html">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="Live Government Tenders by District — GeM, eProc, SPPP, CPPP | GrowForge Advisory">
+<meta property="og:description" content="District-wise live tenders — GeM, MP/Rajasthan eProc, SPPP aur CPPP se, keyword, state, district aur portal se search karo.">
+<meta property="og:image" content="https://www.growforge.cloud/favicon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:'Plus Jakarta Sans',sans-serif;color:#16233c;background:#f6f8fc}
+:root{--navy:#0b1e3f;--blue:#1f5eff;--green:#12b76a;--ink:#16233c;--mut:#5b6b86;--line:#e2ebfa;--bg:#f6f8fc;--red:#e63946}
+body{font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink);background:var(--bg)}
 a{text-decoration:none;color:inherit}
-.nav{background:#fff;border-bottom:1px solid #e6ebf3;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.logo{font-weight:800;font-size:22px;color:#0b1e3f}.logo span{color:#1f5eff}
-.nav a.cta{background:#1f5eff;color:#fff;padding:10px 20px;border-radius:10px;font-weight:700;font-size:14px}
-.hero{background:linear-gradient(135deg,#081a3d,#0e2f6e);color:#fff;padding:64px 5% 56px;text-align:center}
-.hero h1{font-size:clamp(30px,5vw,52px);font-weight:800;line-height:1.15}
+.topbar{background:var(--navy);color:#c9d8f5;font-size:13px;padding:8px 5%;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.topbar a{color:#fff;font-weight:700}
+.nav{background:#fff;border-bottom:1px solid #e6ebf3;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;position:sticky;top:0;z-index:20}
+.logo{font-weight:800;font-size:24px;color:var(--navy)}.logo span{color:var(--blue)}
+.logo small{display:block;font-size:10.5px;letter-spacing:2px;color:var(--mut);font-weight:700}
+.navlinks{display:flex;gap:22px;flex-wrap:wrap;font-weight:600;font-size:15px}
+.navlinks a:hover,.navlinks a.active{color:var(--blue)}
+.cta{background:var(--blue);color:#fff!important;padding:11px 20px;border-radius:10px;font-weight:800}
+.hero{background:linear-gradient(135deg,#081a3d,#0e2f6e 60%,#0a4d3a);color:#fff;padding:56px 5% 44px;text-align:center}
+.hero h1{font-size:clamp(30px,5vw,50px);font-weight:800;line-height:1.12}
 .hero h1 span{color:#7db4ff}
-.hero p{margin:16px auto 30px;max-width:640px;color:#c9d8f5;font-size:17px}
-.searchbox{background:#fff;border-radius:16px;padding:10px;display:flex;gap:10px;max-width:860px;margin:0 auto;flex-wrap:wrap;box-shadow:0 20px 50px rgba(0,0,0,.25)}
-.searchbox input,.searchbox select{flex:1;min-width:160px;border:1px solid #dbe4f2;border-radius:10px;padding:14px 16px;font:inherit;font-size:15px;color:#16233c}
-.searchbox button{background:#1f5eff;color:#fff;border:0;border-radius:10px;padding:14px 30px;font:inherit;font-weight:800;cursor:pointer}
-.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:28px}
-.stats div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 22px}
-.stats b{display:block;font-size:20px}.stats small{color:#c9d8f5}
-.wrap{max-width:1100px;margin:0 auto;padding:48px 5%}
-h2{font-size:28px;font-weight:800;color:#0b1e3f;margin-bottom:8px}
-.sub{color:#5b6b86;margin-bottom:24px}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{background:#fff;border:1px solid #dbe4f2;border-radius:999px;padding:11px 20px;font-weight:600;cursor:pointer;transition:.15s}
-.chip:hover{border-color:#1f5eff;color:#1f5eff;transform:translateY(-1px)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.card{background:#fff;border:1px solid #e6ebf3;border-radius:16px;padding:24px}
-.card h3{color:#0b1e3f;margin-bottom:8px}.card p{color:#5b6b86;font-size:15px;line-height:1.55}
-.alert{background:#0b1e3f;color:#fff;border-radius:20px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.hero p{margin:14px auto 28px;max-width:700px;color:#c9d8f5;font-size:17px;line-height:1.6}
+.searchbox{background:#fff;border-radius:16px;padding:10px;display:flex;gap:10px;max-width:980px;margin:0 auto;flex-wrap:wrap;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.searchbox input,.searchbox select{flex:1;min-width:150px;border:1px solid #dbe4f2;border-radius:10px;padding:14px 16px;font:inherit;font-size:15px;color:var(--ink);background:#fff}
+.searchbox input{flex:2;min-width:220px}
+.searchbox button{background:linear-gradient(90deg,var(--blue),var(--green));color:#fff;border:0;border-radius:10px;padding:14px 30px;font:inherit;font-weight:800;cursor:pointer}
+.popular{margin-top:18px;font-size:14px;color:#c9d8f5}
+.popular a{display:inline-block;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:6px 14px;margin:4px 3px;font-weight:600}
+.popular a:hover{background:#fff;color:var(--navy)}
+.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.stats div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px 24px;min-width:150px}
+.stats b{display:block;font-size:22px}.stats small{color:#c9d8f5}
+.wrap{max-width:1240px;margin:0 auto;padding:44px 5%}
+h2{font-size:27px;font-weight:800;color:var(--navy);margin-bottom:8px}
+.sub{color:var(--mut);margin-bottom:22px;line-height:1.6}
+.layout{display:grid;grid-template-columns:250px 1fr;gap:26px;align-items:start}
+@media(max-width:860px){.layout{grid-template-columns:1fr}}
+.filters{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;position:sticky;top:86px}
+@media(max-width:860px){.filters{position:static}}
+.filters h3{color:var(--navy);margin-bottom:14px}
+.filters label{display:block;font-size:13px;font-weight:700;color:var(--mut);margin:14px 0 6px;text-transform:uppercase;letter-spacing:.5px}
+.filters select,.filters input{width:100%;border:1px solid #dbe4f2;border-radius:10px;padding:11px 12px;font:inherit;font-size:14.5px;background:#fff}
+.filters .clear{margin-top:18px;width:100%;background:#eef2fa;border:0;border-radius:10px;padding:12px;font:inherit;font-weight:700;cursor:pointer}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.toolbar select{border:1px solid #dbe4f2;border-radius:10px;padding:10px 12px;font:inherit;background:#fff}
+#resultCount{font-weight:800;color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:#fff;border:1px solid #e6ebf3;border-radius:16px;padding:22px;display:flex;flex-direction:column}
+.card:hover{box-shadow:0 14px 34px rgba(11,30,63,.1)}
+.bidno{color:var(--blue);font-weight:800;font-size:13px}
+.card h3{color:var(--navy);margin:7px 0 10px;font-size:17px;line-height:1.4}
+.badges{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}
+.badge{font-size:12px;font-weight:800;border-radius:999px;padding:4px 11px}
+.b-loc{background:#e6f7ef;color:#087443}.b-cat{background:#eaf2ff;color:var(--blue)}.b-close{background:#fff1f2;color:var(--red)}
+.b-src-gem{background:#eaf2ff;color:#1f5eff}.b-src-mp{background:#f3e8ff;color:#7c3aed}.b-src-raj{background:#fff3e0;color:#e65100}.b-src-sppp{background:#fce7f3;color:#be185d}.b-src-cppp{background:#e0f2f2;color:#0f766e}.b-src-other{background:#eef2fa;color:#33415c}
+.btn-portal{background:#fff;color:#0a4d3a;border:2px solid #a7e8c8;border-radius:9px;padding:8px 15px;font-weight:800;font-size:14px}
+.card p{color:var(--mut);font-size:14px;line-height:1.65}
+.card .actions{margin-top:auto;padding-top:16px;display:flex;gap:9px;flex-wrap:wrap}
+.btn{background:var(--blue);color:#fff;border:0;border-radius:9px;padding:10px 17px;font:inherit;font-weight:800;cursor:pointer;font-size:14px}
+.btn-pdf{background:#fff;color:var(--red);border:2px solid #f3c2c7;border-radius:9px;padding:8px 15px;font-weight:800;font-size:14px}
+.more{display:block;margin:30px auto 0;background:var(--navy);color:#fff;border:0;border-radius:12px;padding:14px 36px;font:inherit;font-weight:800;cursor:pointer}
+.empty{background:#fff;border:1px dashed #c4d4ef;border-radius:16px;padding:36px;text-align:center;color:var(--mut);line-height:1.7}
+.browse{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.browse a{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;font-weight:800;color:var(--navy)}
+.browse a:hover{border-color:var(--blue);color:var(--blue)}
+.browse small{display:block;color:var(--mut);font-weight:600;margin-top:5px}
+.alert{background:var(--navy);color:#fff;border-radius:20px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
 @media(max-width:760px){.alert{grid-template-columns:1fr}}
-.alert h2{color:#fff}.alert p{color:#c9d8f5;line-height:1.6}
+.alert h2{color:#fff}.alert p{color:#c9d8f5;line-height:1.65}
 .alert form{display:grid;gap:12px}
-.alert input,.alert select{border:0;border-radius:10px;padding:14px 16px;font:inherit;width:100%}
+.alert input{border:0;border-radius:10px;padding:14px 16px;font:inherit;width:100%}
 .alert button{background:#25d366;color:#06351a;border:0;border-radius:10px;padding:15px;font:inherit;font-weight:800;cursor:pointer}
-.note{font-size:13px;color:#8fa3c4;margin-top:18px;line-height:1.6}
-footer{padding:32px 5%;text-align:center;color:#5b6b86;font-size:14px}
+.note{font-size:13px;color:#8fa3c4;margin-top:18px;line-height:1.65}
+footer{background:#fff;border-top:1px solid #e6ebf3;padding:38px 5%;color:var(--mut);font-size:14px;line-height:2}
+footer .cols{max-width:1240px;margin:0 auto;display:flex;gap:50px;flex-wrap:wrap;justify-content:space-between}
+footer b{color:var(--navy)}
+footer a{display:block}footer a:hover{color:var(--blue)}
+.modal{display:none;position:fixed;inset:0;background:rgba(4,12,30,.62);z-index:50;align-items:center;justify-content:center;padding:20px}
+.modal .box{background:#fff;border-radius:18px;max-width:580px;width:100%;padding:32px;max-height:90vh;overflow:auto}
+.modal p{line-height:1.85;color:#33415c}
 </style>
-  <link rel="canonical" href="https://www.growforge.cloud/bids.html">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
-  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
-  <link rel="icon" type="image/png" sizes="512x512" href="/favicon-512.png">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <meta property="og:image" content="https://www.growforge.cloud/favicon-512.png">
 </head>
 <body>
+<div class="topbar">
+  <span>GeM &amp; Government Tender Consultancy · Bhopal, Madhya Pradesh</span>
+  <span><a href="tel:+918769958579">+91 87699 58579</a> &nbsp;·&nbsp; <a href="mailto:growforgeconsult@gmail.com">growforgeconsult@gmail.com</a></span>
+</div>
 <nav class="nav">
-  <a class="logo" href="index.html">Grow<span>Forge</span></a>
-  <a class="cta" href="contact.html">Free Consultation</a>
+  <a class="logo" href="index.html">Grow<span>Forge</span><small>ADVISORY</small></a>
+  <div class="navlinks">
+    <a href="index.html">Home</a>
+    <a href="bids.html" class="active">Live Bids</a>
+    <a href="gem-consultancy.html">Services</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="contact.html">Contact</a>
+    <a class="cta" href="contact.html">Free Consultation</a>
+  </div>
 </nav>
 
 <section class="hero">
-  <h1>Live GeM Bids, <span>ek hi jagah</span></h1>
-  <p>Sarkar har roz kharidti hai — machines, computers, furniture, services. Apna product search karo aur seedha official GeM bid list par pahuncho.</p>
-  <form class="searchbox" id="bidSearch">
-    <input id="kw" type="text" placeholder="Kya bechte ho? e.g. laptop, furniture, CCTV" required>
-    <select id="state">
-      <option value="">Poora India</option>
-      <option>Madhya Pradesh</option><option>Delhi</option><option>Maharashtra</option>
-      <option>Uttar Pradesh</option><option>Gujarat</option><option>Rajasthan</option>
-      <option>Karnataka</option><option>Tamil Nadu</option><option>West Bengal</option>
-    </select>
-    <button type="submit">Bid Search Karo →</button>
+  <h1>Live Government Tenders, <span>district-wise</span></h1>
+  <p>Apne district ki sarkari bids yahin search karo — Bhopal, Indore, Bharatpur, Jaipur… GeM, MP eProc, Rajasthan eProc, SPPP aur CPPP, sab portals ke tenders ek jagah. GeM bid ki details aur official PDF yahin, baaki portals ke liye official page ka link card par hi milega.</p>
+  <form class="searchbox" id="heroSearch">
+    <input id="heroKw" type="text" placeholder="Keyword — laptop, CCTV, manpower, solar, furniture…">
+    <select id="heroState" aria-label="State"></select>
+    <select id="heroDistrict" aria-label="District"></select>
+    <button type="submit">Tender Search Karo →</button>
   </form>
-  <p id="searchNote" style="display:none;margin-top:18px;color:#ffe9a8;font-weight:600"></p>
-  <div class="stats">
-    <div><b>50,000+</b><small>Live GeM bids</small></div>
-    <div><b>Roz</b><small>Nayi bids update</small></div>
-    <div><b>Free</b><small>Search, bina login</small></div>
+  <div class="popular">Popular:
+    <a href="bids.html?district=Bhopal">Bhopal</a><a href="bids.html?district=Bharatpur">Bharatpur</a><a href="bids.html?district=Indore">Indore</a><a href="bids.html?district=Jaipur">Jaipur</a><a href="bids.html?q=laptop">Laptop</a><a href="bids.html?q=CCTV">CCTV</a><a href="bids.html?q=manpower">Manpower</a><a href="bids.html?q=solar">Solar</a><a href="bids.html?source=SPPP%20Rajasthan">SPPP Rajasthan</a><a href="bids.html?source=MP%20eProc">MP eProc</a><a href="bids.html?source=CPPP">CPPP</a>
   </div>
+  <div class="stats">
+    <div><b id="statBids">—</b><small>Live bids is site par</small></div>
+    <div><b id="statDistricts">—</b><small>Districts covered</small></div>
+    <div><b id="statCats">—</b><small>Categories</small></div>
+    <div><b id="statUpdated">Roz</b><small id="statUpdatedSub">Subah update</small></div>
+  </div>
+  <p style="margin-top:16px;font-size:13.5px;color:#9db8e8">GeM portal par hi kul 44,000+ live bids hoti hain — yahan hum roz GeM, MP/Rajasthan eProc, SPPP aur CPPP se latest, popular categories aur covered districts ki curated bids laate hain.</p>
 </section>
 
 <main class="wrap">
-  <h2>Aaj ki live bids</h2>
-  <p class="sub" id="updatedAt">Roz subah update hoti hain. Search karo, category chuno, bid par tap karke poori details yahin dekho.</p>
-  <div class="searchbox" style="box-shadow:none;border:1px solid #dbe4f2;margin-bottom:20px">
-    <input id="localKw" type="text" placeholder="In bids mein search karo — item, department, bid number">
-    <select id="localCat"><option value="">Sab categories</option></select>
+  <h2 id="listTitle">Aaj ki live bids</h2>
+  <p class="sub" id="updatedAt">Roz subah fresh bids aati hain. Filter lagao ya search karo — details yahin khulegi.</p>
+
+  <div class="layout">
+    <aside class="filters">
+      <h3>Filters</h3>
+      <label for="fKw">Keyword</label>
+      <input id="fKw" type="text" placeholder="Item, department, bid no.">
+      <label for="fState">State</label>
+      <select id="fState"></select>
+      <label for="fDistrict">District</label>
+      <select id="fDistrict"></select>
+      <label for="fSource">Portal / Source</label>
+      <select id="fSource"><option value="">Sab portals</option></select>
+      <label for="fCategory">Category</label>
+      <select id="fCategory"><option value="">Sab categories</option></select>
+      <label for="fClosing">Closing</label>
+      <select id="fClosing">
+        <option value="">Kabhi bhi band ho</option>
+        <option value="1">Aaj band ho rahi</option>
+        <option value="3">3 din ke andar</option>
+        <option value="7">7 din ke andar</option>
+      </select>
+      <button class="clear" id="clearFilters" type="button">Filters saaf karo</button>
+    </aside>
+
+    <section>
+      <div class="toolbar">
+        <span id="resultCount">Bids load ho rahi hain…</span>
+        <label style="font-weight:600;color:var(--mut)">Sort:
+          <select id="sortBy">
+            <option value="closing">Band hone wali pehle</option>
+            <option value="latest">Sabse nayi pehle</option>
+          </select>
+        </label>
+      </div>
+      <div class="grid" id="bidCards"></div>
+      <button class="more" id="showMore" type="button" style="display:none">Aur bids dekho</button>
+    </section>
   </div>
-  <div class="grid" id="bidCards"></div>
-  <p class="note" id="bidCount"></p>
 
-  <div style="height:48px"></div>
-  <h2>Popular categories</h2>
-  <p class="sub">Ek tap mein us category ki live bids dekho.</p>
-  <div class="chips" id="chips"></div>
+  <div style="height:52px"></div>
+  <h2>Tenders kahan se aate hain</h2>
+  <p class="sub">GeM ke saath-saath local bodies aur state portals ke tenders bhi — portal chuno, usi ke tenders dikhenge.</p>
+  <div class="browse" id="browseSources"></div>
 
-  <div style="height:48px"></div>
-  <h2>Bid mil gayi, ab jeetna hai?</h2>
-  <p class="sub">Sirf bid dekhna kaafi nahi — sahi catalog, documents aur pricing hi order dilate hain.</p>
-  <div class="grid">
-    <div class="card"><h3>Catalog Ready</h3><p>Golden parameters ke saath listing, taaki bid mein participate kar sako.</p></div>
-    <div class="card"><h3>Eligibility Check</h3><p>ATC aur documents pehle check, taaki technical rejection na ho.</p></div>
-    <div class="card"><h3>Bidding Support</h3><p>BOQ, pricing aur reverse auction mein poora saath.</p></div>
-  </div>
+  <div style="height:44px"></div>
+  <h2>Browse by District</h2>
+  <p class="sub">Apna district chuno — usi jagah ki live bids dikhengi.</p>
+  <div class="browse" id="browseDistricts"></div>
 
-  <div style="height:48px"></div>
+  <div style="height:44px"></div>
+  <h2>Browse by State</h2>
+  <p class="sub">State-wise saari covered bids ek tap mein.</p>
+  <div class="browse" id="browseStates"></div>
+
+  <div style="height:44px"></div>
+  <h2>Browse by Category</h2>
+  <p class="sub">Jo bechte ho, usi category ki bids dekho.</p>
+  <div class="browse" id="browseCats"></div>
+
+  <div style="height:52px"></div>
   <section class="alert">
     <div>
-      <h2>Apni category ki bid alerts chahiye?</h2>
-      <p>Roz GeM check karna mushkil hai. Apni details chhodo — jab tumhari category mein nayi bid aayegi, GrowForge tumhe batayega. Bilkul free.</p>
-      <p class="note">GrowForge Advisory ek independent consultancy hai, GeM ya kisi sarkari vibhag se sambandhit nahi. Bids hamesha official GeM portal par verify karein.</p>
+      <h2>Apne district ki bid alerts chahiye?</h2>
+      <p>Roz GeM, eProc aur SPPP check karna mushkil hai. Apni details chhodo — jab tumhari category ya district mein nayi bid aayegi, GrowForge tumhe batayega. Guidance bilkul free hai.</p>
+      <p class="note">GrowForge Advisory ek independent consultancy hai, GeM, eProc, SPPP, CPPP ya kisi sarkari vibhag se sambandhit nahi. Tender hamesha uske official portal par verify karein.</p>
     </div>
     <form id="alertForm">
       <input name="fullName" placeholder="Aapka naam" required>
       <input name="company" placeholder="Company ka naam" required>
       <input name="phone" type="tel" placeholder="WhatsApp number (10 digit)" required>
       <input name="email" type="email" placeholder="Email" required>
-      <input name="category" placeholder="Kya bechte ho? e.g. IT products, furniture" required>
+      <input name="category" placeholder="Kya bechte ho aur kis district mein? e.g. CCTV, Bhopal" required>
       <button type="submit" id="alertBtn">Free Bid Alerts Chahiye</button>
     </form>
   </section>
 </main>
-<div id="bidModal" style="display:none;position:fixed;inset:0;background:rgba(4,12,30,.6);z-index:50;align-items:center;justify-content:center;padding:20px">
-  <div style="background:#fff;border-radius:18px;max-width:560px;width:100%;padding:32px;max-height:90vh;overflow:auto">
+
+<div class="modal" id="bidModal">
+  <div class="box">
     <div id="bidModalBody"></div>
     <button onclick="document.getElementById('bidModal').style.display='none'" style="margin-top:20px;background:#eef2fa;border:0;border-radius:10px;padding:12px 24px;font:inherit;font-weight:700;cursor:pointer">Band karo</button>
   </div>
 </div>
 
-<footer>© GrowForge Advisory · GeM & Government Tender Consultancy · <a href="contact.html">Contact</a></footer>
+<footer>
+  <div class="cols">
+    <div><b>GrowForge Advisory</b><br>GeM &amp; Government Tender Consultancy<br>Bhopal, Madhya Pradesh<br><a href="tel:+918769958579">+91 87699 58579</a><a href="mailto:growforgeconsult@gmail.com">growforgeconsult@gmail.com</a></div>
+    <div><b>Tenders</b><a href="bids.html">Live Bids</a><a href="bids.html?district=Bhopal">Bhopal Tenders</a><a href="bids.html?district=Bharatpur">Bharatpur Tenders</a><a href="bids.html?district=Indore">Indore Tenders</a><a href="bids.html?district=Jaipur">Jaipur Tenders</a><a href="bids.html?source=GeM">GeM Tenders</a><a href="bids.html?source=MP%20eProc">MP eProc Tenders</a><a href="bids.html?source=SPPP%20Rajasthan">SPPP Rajasthan Tenders</a><a href="bids.html?source=CPPP">CPPP Tenders</a></div>
+    <div><b>Services</b><a href="gem-registration.html">GeM Registration</a><a href="catalog-management.html">Catalog Management</a><a href="tender-participation.html">Tender Participation</a><a href="vendor-assessment.html">Vendor Assessment</a><a href="pricing.html">Pricing</a></div>
+    <div><b>Company</b><a href="about.html">About</a><a href="contact.html">Contact</a><a href="faq.html">FAQ</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms</a></div>
+  </div>
+</footer>
 
 <script>
-var CATS=["Laptop","Desktop Computer","Office Furniture","CCTV Camera","Solar Panel","Printer","Air Conditioner","Manpower Service","Housekeeping Service","Medical Equipment","Electrical Items","Stationery","Vehicle Hiring","Security Service","Water Purifier","Generator"];
-var chips=document.getElementById('chips');
-CATS.forEach(function(c){
-  var b=document.createElement('button');b.className='chip';b.textContent=c;
-  b.onclick=function(){document.getElementById('localKw').value=c.split(' ')[0];renderBids();document.getElementById('bidCards').scrollIntoView({behavior:'smooth'});};chips.appendChild(b);
+var DISTRICTS={
+  "Madhya Pradesh":["Bhopal","Indore","Jabalpur","Gwalior","Ujjain"],
+  "Rajasthan":["Bharatpur","Jaipur","Alwar","Ajmer","Kota"]
+};
+var STATE_ALIASES={"mp":"Madhya Pradesh","madhya pradesh":"Madhya Pradesh","rj":"Rajasthan","rajasthan":"Rajasthan"};
+var SOURCES=["GeM","MP eProc","Rajasthan eProc","SPPP Rajasthan","CPPP"];
+var SRC_CLASS={"GeM":"b-src-gem","MP eProc":"b-src-mp","Rajasthan eProc":"b-src-raj","SPPP Rajasthan":"b-src-sppp","CPPP":"b-src-cppp"};
+function sourceOf(b){return (b&&b.source)?String(b.source).trim():"GeM";}
+function normSource(s){
+  if(!s)return"";
+  var k=String(s).trim().toLowerCase();
+  for(var i=0;i<SOURCES.length;i++){if(SOURCES[i].toLowerCase()===k)return SOURCES[i];}
+  return String(s).trim();
+}
+function srcBadge(b){
+  var s=sourceOf(b);
+  return '<span class="badge '+(SRC_CLASS[s]||"b-src-other")+'">'+esc(s)+'</span>';
+}
+var ALLBIDS=[],shown=24;
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function normState(s){if(!s)return"";var k=String(s).trim().toLowerCase();return STATE_ALIASES[k]||String(s).trim();}
+function catLabel(c){if(!c)return"";if(c==="CCTV")return"CCTV";return c.charAt(0).toUpperCase()+c.slice(1);}
+function parseDate(s){
+  if(!s)return null;
+  var m=String(s).match(/(\d{2})-(\d{2})-(\d{4})\s+(\d{1,2}):(\d{2})\s*(AM|PM)?/i);
+  if(m){var h=+m[4];if(m[6]){if(/pm/i.test(m[6])&&h<12)h+=12;if(/am/i.test(m[6])&&h===12)h=0;}
+    return new Date(+m[3],+m[2]-1,+m[1],h,+m[5]);}
+  var d=new Date(s);return isNaN(d)?null:d;
+}
+function fillStates(sel,allLabel){
+  sel.innerHTML='<option value="">'+allLabel+'</option>'+Object.keys(DISTRICTS).map(function(s){
+    return '<option value="'+esc(s)+'">'+esc(s)+'</option>';}).join('');
+}
+function fillDistricts(sel,state,allLabel){
+  var list=state?(DISTRICTS[state]||[]):[].concat.apply([],Object.keys(DISTRICTS).map(function(s){return DISTRICTS[s];}));
+  sel.innerHTML='<option value="">'+allLabel+'</option>'+list.map(function(d){
+    return '<option value="'+esc(d)+'">'+esc(d)+'</option>';}).join('');
+}
+function stateOfDistrict(d){
+  for(var s in DISTRICTS){if(DISTRICTS[s].indexOf(d)>-1)return s;}return "";
+}
+var heroState=document.getElementById('heroState'),heroDistrict=document.getElementById('heroDistrict'),
+    fState=document.getElementById('fState'),fDistrict=document.getElementById('fDistrict'),
+    fCategory=document.getElementById('fCategory'),fSource=document.getElementById('fSource'),fKw=document.getElementById('fKw'),
+    fClosing=document.getElementById('fClosing'),sortBy=document.getElementById('sortBy');
+fillStates(heroState,'Poora India');fillStates(fState,'Sab states');
+fillDistricts(heroDistrict,'','Sab districts');fillDistricts(fDistrict,'','Sab districts');
+
+function syncFromHero(){
+  fKw.value=document.getElementById('heroKw').value;
+  fState.value=heroState.value;
+  fillDistricts(fDistrict,fState.value,'Sab districts');
+  fDistrict.value=heroDistrict.value;
+}
+function syncFromFilters(){
+  document.getElementById('heroKw').value=fKw.value;
+  heroState.value=fState.value;
+  fillDistricts(heroDistrict,heroState.value,'Sab districts');
+  heroDistrict.value=fDistrict.value;
+}
+heroState.addEventListener('change',function(){fillDistricts(heroDistrict,heroState.value,'Sab districts');});
+fState.addEventListener('change',function(){fillDistricts(fDistrict,fState.value,'Sab districts');shown=24;syncFromFilters();renderBids();});
+[fDistrict,fCategory,fSource,fClosing,sortBy].forEach(function(el){
+  el.addEventListener('change',function(){shown=24;syncFromFilters();renderBids();});
 });
-document.getElementById('bidSearch').addEventListener('submit',function(e){
-  e.preventDefault();
-  document.getElementById('localKw').value=document.getElementById('kw').value.trim();
-  renderBids();
-  document.getElementById('bidCards').scrollIntoView({behavior:'smooth'});
+fKw.addEventListener('input',function(){shown=24;renderBids();});
+document.getElementById('heroSearch').addEventListener('submit',function(e){
+  e.preventDefault();shown=24;syncFromHero();renderBids();
+  document.getElementById('listTitle').scrollIntoView({behavior:'smooth'});
 });
-var ALLBIDS=[];
-function showBid(no){
-  var b=ALLBIDS.filter(function(x){return x.bidNo===no})[0];if(!b)return;
-  document.getElementById('bidModalBody').innerHTML=
-    '<small style="color:#1f5eff;font-weight:700">'+b.bidNo+'</small>'+
-    '<h2 style="margin:8px 0 16px">'+b.items+'</h2>'+
-    '<p style="line-height:1.9;color:#33415c">Quantity: <b>'+b.quantity+'</b><br>Department: <b>'+b.department+'</b><br>Shuru: <b>'+b.startDate+'</b><br>Band hogi: <b>'+b.endDate+'</b><br>Category: <b>'+b.category+'</b></p>'+
-    '<p style="margin-top:18px;color:#5b6b86">Is bid mein hissa lena hai? GrowForge aapki catalog, documents aur bidding mein poori madad karega.</p>'+
-    (b.docId?'<p style="margin-top:16px"><a href="https://bidplus.gem.gov.in/showbidDocument/'+b.docId+'" target="_blank" rel="noopener" style="background:#e63946;color:#fff;padding:13px 24px;border-radius:10px;font-weight:800;display:inline-block">📄 Bid ki PDF dekho</a></p>':'')+
-    '<p style="margin-top:12px"><a href="contact.html" style="background:#25d366;color:#06351a;padding:13px 24px;border-radius:10px;font-weight:800;display:inline-block">Is bid ke liye madad chahiye</a></p>';
-  document.getElementById('bidModal').style.display='flex';
+document.getElementById('clearFilters').addEventListener('click',function(){
+  fKw.value='';fState.value='';fillDistricts(fDistrict,'','Sab districts');fDistrict.value='';
+  fCategory.value='';fSource.value='';fClosing.value='';shown=24;syncFromFilters();renderBids();
+});
+document.getElementById('showMore').addEventListener('click',function(){shown+=24;renderBids();});
+
+function bidText(b){
+  return [b.bidNo,b.items,b.department,b.state,b.district,b.keywords,b.category,catLabel(b.category),sourceOf(b),b.value,b.emd]
+    .join(' ').toLowerCase();
+}
+function filteredBids(){
+  var kw=fKw.value.trim().toLowerCase(),st=fState.value,di=fDistrict.value,
+      cat=fCategory.value,src=fSource.value,closing=fClosing.value,now=new Date();
+  var list=ALLBIDS.filter(function(b){
+    if(st&&normState(b.state)!==st)return false;
+    if(di&&String(b.district||'').toLowerCase()!==di.toLowerCase())return false;
+    if(cat&&b.category!==cat)return false;
+    if(src&&sourceOf(b)!==src)return false;
+    if(kw&&bidText(b).indexOf(kw)===-1)return false;
+    if(closing){var end=parseDate(b.endDate);if(!end)return false;
+      var days=(end-now)/86400000;if(days<0||days>+closing)return false;}
+    return true;
+  });
+  list.sort(function(a,b){
+    if(sortBy.value==='latest'){
+      return (parseDate(b.startDate)||0)-(parseDate(a.startDate)||0);
+    }
+    var ea=parseDate(a.endDate),eb=parseDate(b.endDate);
+    if(!ea)return 1;if(!eb)return -1;return ea-eb;
+  });
+  return list;
+}
+function closingBadge(b){
+  var end=parseDate(b.endDate);if(!end)return'';
+  var days=Math.ceil((end-new Date())/86400000);
+  if(days<0)return'<span class="badge b-close">Band ho gayi</span>';
+  if(days===0)return'<span class="badge b-close">Aaj band hogi</span>';
+  if(days<=3)return'<span class="badge b-close">'+days+' din mein band</span>';
+  return'';
+}
+function actionBtn(b){
+  if(sourceOf(b)==="GeM"&&b.docId)
+    return '<a class="btn-pdf" href="https://bidplus.gem.gov.in/showbidDocument/'+encodeURIComponent(b.docId)+'" target="_blank" rel="noopener">📄 PDF</a>';
+  if(sourceOf(b)!=="GeM"&&b.sourceUrl)
+    return '<a class="btn-portal" href="'+esc(b.sourceUrl)+'" target="_blank" rel="noopener">Official portal par dekho ↗</a>';
+  return '';
+}
+function valueLines(b){
+  var s='';
+  if(b.value)s+='<br>Estimated value: <b>'+esc(b.value)+'</b>';
+  if(b.emd)s+='<br>EMD: <b>'+esc(b.emd)+'</b>';
+  return s;
+}
+function cardHtml(b){
+  var loc=b.district?('<span class="badge b-loc">📍 '+esc(b.district)+(b.state?', '+esc(normState(b.state)):'')+'</span>'):'';
+  return '<div class="card"><span class="bidno">'+esc(b.bidNo)+'</span>'
+    +'<h3>'+esc(b.items)+'</h3>'
+    +'<div class="badges">'+srcBadge(b)+loc+'<span class="badge b-cat">'+esc(catLabel(b.category))+'</span>'+closingBadge(b)+'</div>'
+    +'<p>🏛 '+esc(b.department)+'<br>Quantity: <b>'+esc(b.quantity)+'</b>'+valueLines(b)+'<br>Shuru: '+esc(b.startDate)+'<br>Band hogi: <b style="color:var(--red)">'+esc(b.endDate)+'</b></p>'
+    +'<div class="actions"><button class="btn" onclick="showBid(\''+esc(b.bidNo)+'\')">Bid details dekho</button>'
+    +actionBtn(b)
+    +'</div></div>';
 }
 function renderBids(){
-  var kw=document.getElementById('localKw').value.toLowerCase();
-  var cat=document.getElementById('localCat').value;
-  var list=ALLBIDS.filter(function(b){
-    return (!cat||b.category===cat)&&(!kw||(b.bidNo+' '+b.items+' '+b.department).toLowerCase().indexOf(kw)>-1);
-  });
-  document.getElementById('bidCards').innerHTML=list.slice(0,240).map(function(b){
-    return '<div class="card"><small style="color:#1f5eff;font-weight:700">'+b.bidNo+'</small>'+
-    '<h3 style="margin-top:6px">'+b.items+'</h3>'+
-    '<p>Quantity: <b>'+b.quantity+'</b><br>'+b.department+'<br>Band hogi: <b>'+b.endDate+'</b></p>'+
-    '<p style="margin-top:12px"><button onclick="showBid(\''+b.bidNo+'\')" style="background:#1f5eff;color:#fff;border:0;border-radius:8px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer">Bid details dekho</button>'+(b.docId?' <a href="https://bidplus.gem.gov.in/showbidDocument/'+b.docId+'" target="_blank" rel="noopener" style="background:#fff;color:#e63946;border:2px solid #e63946;border-radius:8px;padding:8px 16px;font-weight:700;display:inline-block">📄 PDF</a>':'')+'</p></div>';
-  }).join('')||'<p class="sub">Is search mein koi bid nahi mili. Category badal kar dekho ya bid alerts ke liye form bharo, hum bata denge.</p>';
-  document.getElementById('bidCount').textContent=list.length+' bids dikh rahi hain.';
+  var list=filteredBids();
+  var di=fDistrict.value,st=fState.value,kw=fKw.value.trim(),src=fSource.value;
+  document.getElementById('listTitle').textContent=
+    di?(di+' ki live bids'):(src?(src+' ke live tenders'):(st?(st+' ki live bids'):(kw?('"'+kw+'" ki bids'):'Aaj ki live bids')));
+  document.getElementById('resultCount').textContent=list.length+' bids mili';
+  document.getElementById('bidCards').innerHTML=list.slice(0,shown).map(cardHtml).join('')
+    ||'<div class="empty"><b>Is search mein abhi koi bid nahi mili.</b><br>District ya category badal kar dekho, ya neeche bid alerts ke liye form bharo — nayi bid aate hi hum bata denge.</div>';
+  document.getElementById('showMore').style.display=list.length>shown?'block':'none';
 }
-var _q=new URLSearchParams(location.search).get('q');if(_q)document.getElementById('localKw').value=_q;
-fetch('bids-data.json').then(function(r){return r.json()}).then(function(d){
+function showBid(no){
+  var b=ALLBIDS.filter(function(x){return x.bidNo===no;})[0];if(!b)return;
+  var loc=b.district?(esc(b.district)+(b.state?', '+esc(normState(b.state)):'')):'—';
+  document.getElementById('bidModalBody').innerHTML=
+    '<small style="color:var(--blue);font-weight:800">'+esc(b.bidNo)+'</small>'
+    +'<h2 style="margin:8px 0 16px">'+esc(b.items)+'</h2>'
+    +'<div class="badges">'+srcBadge(b)+'</div>'
+    +'<p>📍 District: <b>'+loc+'</b><br>🏛 Department: <b>'+esc(b.department)+'</b><br>Quantity: <b>'+esc(b.quantity)+'</b>'+valueLines(b)+'<br>Shuru: <b>'+esc(b.startDate)+'</b><br>Band hogi: <b>'+esc(b.endDate)+'</b><br>Category: <b>'+esc(catLabel(b.category))+'</b><br>Portal: <b>'+esc(sourceOf(b))+'</b></p>'
+    +'<p style="margin-top:16px;color:var(--mut)">Is bid mein hissa lena hai? GrowForge catalog, documents aur bidding mein poori madad karega — guidance bilkul free hai.</p>'
+    +((sourceOf(b)==="GeM"&&b.docId)?'<p style="margin-top:16px"><a href="https://bidplus.gem.gov.in/showbidDocument/'+encodeURIComponent(b.docId)+'" target="_blank" rel="noopener" style="background:var(--red);color:#fff;padding:13px 24px;border-radius:10px;font-weight:800;display:inline-block">📄 Bid ki official PDF dekho</a></p>':'')
+    +((sourceOf(b)!=="GeM"&&b.sourceUrl)?'<p style="margin-top:16px"><a href="'+esc(b.sourceUrl)+'" target="_blank" rel="noopener" style="background:#0a4d3a;color:#fff;padding:13px 24px;border-radius:10px;font-weight:800;display:inline-block">Official portal par tender dekho ↗</a></p><p style="margin-top:10px;color:var(--mut);font-size:13.5px">Ye tender '+esc(sourceOf(b))+' ka hai — poora document aur bidding official portal par hogi.</p>':'')
+    +'<p style="margin-top:12px"><a href="contact.html" style="background:#25d366;color:#06351a;padding:13px 24px;border-radius:10px;font-weight:800;display:inline-block">Is bid ke liye madad chahiye</a></p>';
+  document.getElementById('bidModal').style.display='flex';
+}
+document.getElementById('bidModal').addEventListener('click',function(e){
+  if(e.target===this)this.style.display='none';
+});
+
+function applyUrlParams(){
+  var p=new URLSearchParams(location.search);
+  var q=p.get('q')||'',st=normState(p.get('state')||''),di=p.get('district')||'',cat=p.get('category')||'',src=normSource(p.get('source')||'');
+  if(di&&!st)st=stateOfDistrict(di);
+  if(q){fKw.value=q;document.getElementById('heroKw').value=q;}
+  if(st&&DISTRICTS[st]){fState.value=st;fillDistricts(fDistrict,st,'Sab districts');}
+  if(di){fDistrict.value=di;}
+  if(cat){fCategory.value=cat;}
+  if(src){fSource.value=src;}
+  syncFromFilters();
+}
+function buildBrowse(){
+  var dCounts={},sCounts={},cCounts={},srcCounts={};
+  ALLBIDS.forEach(function(b){
+    if(b.district)dCounts[b.district]=(dCounts[b.district]||0)+1;
+    var st=normState(b.state);if(st)sCounts[st]=(sCounts[st]||0)+1;
+    if(b.category)cCounts[b.category]=(cCounts[b.category]||0)+1;
+    var so=sourceOf(b);srcCounts[so]=(srcCounts[so]||0)+1;
+  });
+  var dHtml='';
+  Object.keys(DISTRICTS).forEach(function(st){
+    DISTRICTS[st].forEach(function(d){
+      dHtml+='<a href="bids.html?state='+encodeURIComponent(st)+'&district='+encodeURIComponent(d)+'">📍 '+esc(d)
+        +'<small>'+esc(st)+' · '+(dCounts[d]||0)+' live bids</small></a>';
+    });
+  });
+  document.getElementById('browseDistricts').innerHTML=dHtml;
+  document.getElementById('browseStates').innerHTML=Object.keys(DISTRICTS).map(function(st){
+    return '<a href="bids.html?state='+encodeURIComponent(st)+'">'+esc(st)
+      +'<small>'+(sCounts[st]||0)+' live bids · '+DISTRICTS[st].length+' districts</small></a>';
+  }).join('');
+  document.getElementById('browseCats').innerHTML=Object.keys(cCounts).sort().map(function(c){
+    return '<a href="bids.html?category='+encodeURIComponent(c)+'">'+esc(catLabel(c))
+      +'<small>'+cCounts[c]+' live bids</small></a>';
+  }).join('');
+  document.getElementById('statBids').textContent=ALLBIDS.length;
+  document.getElementById('statDistricts').textContent=Object.keys(dCounts).length||10;
+  document.getElementById('statCats').textContent=Object.keys(cCounts).length;
+  fSource.innerHTML='<option value="">Sab portals ('+ALLBIDS.length+')</option>'+SOURCES.map(function(s){
+    return '<option value="'+esc(s)+'">'+esc(s)+' ('+(srcCounts[s]||0)+')</option>';}).join('');
+  document.getElementById('browseSources').innerHTML=SOURCES.map(function(s){
+    return '<a href="bids.html?source='+encodeURIComponent(s)+'">'+esc(s)
+      +'<small>'+(srcCounts[s]||0)+' live tenders</small></a>';
+  }).join('');
+  var cats=Object.keys(cCounts).sort();
+  fCategory.innerHTML='<option value="">Sab categories</option>'+cats.map(function(c){
+    return '<option value="'+esc(c)+'">'+esc(catLabel(c))+'</option>';}).join('');
+}
+fetch('bids-data.json').then(function(r){return r.json();}).then(function(d){
   ALLBIDS=d.bids||[];
-  if(d.updatedAt)document.getElementById('updatedAt').textContent='Last update: '+d.updatedAt+' · Roz subah fresh bids aati hain.';
-  var cats=[...new Set(ALLBIDS.map(function(b){return b.category}))];
-  var sel=document.getElementById('localCat');
-  cats.forEach(function(c){var o=document.createElement('option');o.textContent=c;sel.appendChild(o);});
+  if(d.updatedAt){
+    document.getElementById('updatedAt').textContent='Last update: '+d.updatedAt+' · Roz subah fresh bids aati hain.';
+    document.getElementById('statUpdated').textContent='Roz subah';
+    document.getElementById('statUpdatedSub').textContent='Last: '+d.updatedAt;
+  }
+  buildBrowse();
+  applyUrlParams();
   renderBids();
-}).catch(function(){document.getElementById('bidCards').innerHTML='<p class="sub">Bids load ho rahi hain, thodi der mein dobara dekho.</p>';});
-document.getElementById('localKw').addEventListener('input',renderBids);
-document.getElementById('localCat').addEventListener('change',renderBids);
+}).catch(function(){
+  document.getElementById('resultCount').textContent='';
+  document.getElementById('bidCards').innerHTML='<div class="empty">Bids load ho rahi hain, thodi der mein dobara dekho.</div>';
+});
 document.getElementById('alertForm').addEventListener('submit',function(e){
   e.preventDefault();
   var f=e.target,btn=document.getElementById('alertBtn');
